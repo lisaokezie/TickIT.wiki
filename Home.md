@@ -1,7 +1,9 @@
 # Setup
 ## Client
 Requirements
+- Latest Angular CLI 15.2.7
 - Node version v18.16.0
+- (npm 9.5.1)
 
 ## Server
 Requirements
