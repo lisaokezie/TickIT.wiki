@@ -19,7 +19,7 @@
 - DB konfigurieren
 
 
-### Web-Portal
+### Web-Oberfläche
 - ng serve....
 
 
@@ -28,7 +28,9 @@
 - Architektur
 - Rest API
 
-## Web-Portal
+## Web-Oberfläche
+Die Oberfläche von TickIt wurde mit Angular entwickelt. Es handelt sich hierbei um ein von Google herausgegebenes Framework zur Erstellung von Single-Page-Application. Als Programmiersprache wird TypeScript verwendet.
+Als Single-Page-Application besteht TickIt aus einer einzigen HTML-Seite. Bei Benutzerinteraktion werden nur die durch die Interaktion angeforderten Komponenten geladen.
 - Aufbau beschreiben
   - Komponenten
   - services
