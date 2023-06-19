@@ -69,9 +69,26 @@ Als Single-Page-Application besteht TickIt aus einer einzigen HTML-Seite. Bei Be
 Jede Angular-Anwendung setzt sich aus einer Vielzahl verschiedener Komponenten zusammen. Jede Komponente beschreibt einen kleinen Teil der Anwendung. Komponenten können mit dem CLI-Befehl `ng generate component <Komponentenname>` generiert werden und bestehen aus einer HTML-Datei (Template), TypeScript-Klasse und einer CSS-Datei. Außerdem wird eine specs.ts-Datei für jede Komponente erstellt, in der in der Regel keine Änderungen vorgenommen werden.
 Mithilfe eines sogenannten Host-Elementes(<app-Komponentenname) können Komponenten in andere Komponenten eingebunden werden.
 Komponenten müssen in der app.module.ts registriert werden. Angular CLI führt diesen Schritt beim Generieren einer Komponente automatisch durch.
-  - services
+### Services
+Mithilfe von Services wird das Entwurfsmuster "Dependency Injection" genutzt. Bei diesem Entwurfsmuster werden Klassen von einer externen Quelle bereitgestellt, anstatt direkt in einer Komponente definiert zu werden.
   - guards
-- Architektur
+## Architektur
+### Routing
+Das Routing in Angular erfolgt in Angular über die app-routing.module.ts. Hier werden die Routen der Anwendung in einem Routes-Array definiert. 
+Hier zum Beispiel die Routen-Definition für das Dashboard:
+`const routes: Routes = [
+  {
+    path: 'dashboard',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+  }
+];`
+
+Des Weiteren wird die Direktive <router-outlet> benötigt. In diese Direktive wird die vom Nutzer angeforderte Komponente geladen.
+In TickIt ist das Routing wie folgt implementiert:
+In der Route-Komponente liegen zwei Komponenten: Die Navigation und die Login-Komponente. Je nachdem ob der Nutzer eingeloggt ist, wird eine der Beiden Komponenten angezeigt. Das wurde mithilfe der Direktive *ngIf realisiert. Diese prüft auf eine definierte Bedingung und zeigt das HTML-Element, zu dem es zugeordnet wird nur dann, wenn die Bedingung wahr ist.
+Innerhalb der Navigations-Komponente liegt das Router-Outlet. Wenn der Nutzer angemeldet ist, werden alle angeforderten Komponenten in Navigation geladen. Auf diesem Weg wird sichergestellt, dass sich die Navigation und die angeforderten Komponenten auf der Oberfläche nicht überlappen.
+
 - Besonderheiten
 - Material
 
