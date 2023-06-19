@@ -1,7 +1,20 @@
 # TickIT
 ## Einleitung (Beschreibung)
+
+TickIT ist ein Projektmanagement-Tool zur Verwaltung von Projekten mithilfe von Sprint- bzw. Kanban Boards. Mithilfe der Anwendung kann der Anwender Projekte anlegen und verwalten, innerhalb der Anwendung können Spalten und Aufgaben erstellt und verwaltet werden.
+
+### Kernfunktionen
 - kurze Beschreibung der Anwendung, Überblick der Kernfunktionen
-- Aufbau der Anwendung (technisch)
+Benutzerverwaltung
+Mithilfe von Registrierung und Login werden die Nutzer verwaltet. Die eigenen Nutzerdaten können durch den Anwender bearbeitet und das Passwort bei Bedarf geändert werden. Außerdem können die Nutzer zu Projekten und Aufgaben zugeteilt werden. 
+
+Projekte
+Projekte können durch jeden authentifizierten Anwender angelegt werden. Es wird ein leere Projektseite angelegt. Um ein Projekt sehen zu können, muss ein Anwender zu einem Projekt als Projektmitglied zugeteilt werden. Auf dieser Seite können benutzerdefinierte Spalten angelegt werden. Innerhalb der Spalten können Aufgaben angelegt werden. Zu jeder Aufgabe kann außerdem eine Kategorie zugeteilt werden. Kategorien können für jedes Projekt separat angelegt werden. Spalten und Aufgaben können per Drag-and-Drop angeordnet werden. Innerhalb der Projektseite ist außerdem eine Echtzeit-Aktualisierung implementiert. 
+
+Dashboard
+Auf dem Dashboard bekommt ein Anwender einen Überblick über alle Projekte, für die er berechtigt ist. Projektübergreifend wird außerdem eine Liste aller Aufgaben ausgegeben, die einem Nutzer zugeteilt sein.
+
+### Aufbau der Anwendung (technisch)
   - DB, Spring Boot server, angular Anwendung
 - Aufbau der Anwendung
   - Screenshots aller Ansichten
@@ -29,7 +42,7 @@ spring:
 ```
 
 ### Starten des Servers
-Die Spring-Boot Anwendung kann direkt über eine Konfiguration in der IDE (IntelliJ) im Mennu gestartet werden. 
+Die Spring-Boot Anwendung kann direkt über eine Konfiguration in der IDE (IntelliJ) im Menu gestartet werden. 
 
 ![Run Configuration](/assets/start_run_configuration.png)
 
@@ -38,7 +51,7 @@ Falls diese nicht automatisch generiert wird kann die Anwendung mit einem Rechts
 ![Main](/assets/start_main.png)
 
 ### Web-Oberfläche
-- ng serve....
+Wie auch der Server kann der Client auch über das Menü in IntelliJ gestartet werden. Alternativ kann über die Kommandozeile der Befehl `ng serve` ausgeführt werden.
 
 
 ## Server
