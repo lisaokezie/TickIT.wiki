@@ -75,9 +75,11 @@ Mithilfe von Services wird das Entwurfsmuster "Dependency Injection" genutzt. Be
 In den Services werden in der TickIt Anwendung die http-Anfragen an den Server gemacht. Hierfür wird in Angular das HttpClient-Modul benötigt. Dieses wird mithilfe von Dependency Injection zur Verfügung gestellt. des Weiteren muss das HttpClientModule einmalig in der app-module.ts-Datei importiert werden. 
 
 Anschließend können die http-Anfragen an den Server nach dem folgenden Muster gemacht werden:
-`  getProject(id: number): Observable<Project> {
+```  
+getProject(id: number): Observable<Project> {
     return this.http.get<Project>(this.baseURL + '/' + id);
-  }`
+  }
+```
 
 Es wird eine http-Anfrage an den Server durchgeführt und ein Observable des Typs "Project" zurückgegeben. Es handelt sich um eine asynchrone Antwort, die in der weiteren Verwendung in den Komponenten mithilfe der subscribe-Methode weiterverarbeitet werden können. 
 
@@ -86,16 +88,18 @@ Es wird eine http-Anfrage an den Server durchgeführt und ein Observable des Typ
 ### Routing
 Das Routing in Angular erfolgt in Angular über die app-routing.module.ts. Hier werden die Routen der Anwendung in einem Routes-Array definiert. 
 Hier zum Beispiel die Routen-Definition für das Dashboard:
-`const routes: Routes = [
+```
+const routes: Routes = [
   {
     path: 'dashboard',
     component: DashboardComponent,
     canActivate: [AuthGuard],
   }
-];`
+];
+```
+In der Routendefinition wird die Route festgelegt, die als URL aufgerufen wird. Außerdem wird spezifiziert, welche Komponente zu der URL aufgerufen wird. Hierfür wird die Direktive <router-outlet> benötigt. In diese Direktive wird die vom Nutzer angeforderte Komponente geladen.
+Mithilfe von canActivate wird der AuthGuard bei Aufruf der Route aktiviert, welcher prüft ob der Nutzer angemeldet und damit berechtigt ist, die entsprechende Route aufzurufen.
 
-  - guards
-Des Weiteren wird die Direktive <router-outlet> benötigt. In diese Direktive wird die vom Nutzer angeforderte Komponente geladen.
 In TickIt ist das Routing wie folgt implementiert:
 
 In der Route-Komponente liegen zwei Komponenten: Die Navigation und die Login-Komponente. Je nachdem ob der Nutzer eingeloggt ist, wird eine der Beiden Komponenten angezeigt. Das wurde mithilfe der Direktive *ngIf realisiert. Diese prüft auf eine definierte Bedingung und zeigt das HTML-Element, zu dem es zugeordnet wird nur dann, wenn die Bedingung wahr ist.
@@ -103,6 +107,8 @@ In der Route-Komponente liegen zwei Komponenten: Die Navigation und die Login-Ko
 Innerhalb der Navigations-Komponente liegt das Router-Outlet. Wenn der Nutzer angemeldet ist, werden alle angeforderten Komponenten in Navigation geladen. Auf diesem Weg wird sichergestellt, dass sich die Navigation und die angeforderten Komponenten auf der Oberfläche nicht überlappen.
 
 Über den Kopfteil der Navigation kann der Nutzer seine Nutzerdaten einsehen und sich ausloggen. Über die Navigation an der linken Seite kann ein neues Projekt angelegt und auf das Dashboard navigiert werden.
+
+Alle Routen mit Ausnahme von Login und Registrierung sind durch den AuthGuard geschützt, Login und Registrierung verfügen über einen Guard, der verhindert, dass bereits eingeloggt Nutzer auf Login und Registrierung zugreifen können.
 
 - Besonderheiten
 ### Material
