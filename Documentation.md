@@ -67,8 +67,15 @@ Als Single-Page-Application besteht TickIt aus einer einzigen HTML-Seite. Bei Be
 - Aufbau beschreiben
   ###  Komponenten
 Jede Angular-Anwendung setzt sich aus einer Vielzahl verschiedener Komponenten zusammen. Jede Komponente beschreibt einen kleinen Teil der Anwendung. Komponenten können mit dem CLI-Befehl `ng generate component <Komponentenname>` generiert werden und bestehen aus einer HTML-Datei (Template), TypeScript-Klasse und einer CSS-Datei. Außerdem wird eine specs.ts-Datei für jede Komponente erstellt, in der in der Regel keine Änderungen vorgenommen werden.
-Mithilfe eines sogenannten Host-Elementes(<app-Komponentenname) können Komponenten in andere Komponenten eingebunden werden.
+
+Mithilfe eines sogenannten Host-Elementes(<app-Komponentenname>) können Komponenten in andere Komponenten eingebunden werden.
 Komponenten müssen in der app.module.ts registriert werden. Angular CLI führt diesen Schritt beim Generieren einer Komponente automatisch durch.
+
+In der .ts-Datei der Komponente werden die Funktionalitäten der Komponente implementiert.
+- Aufruf von Services
+- Bindings
+- OnInit
+
 ### Services
 Mithilfe von Services wird das Entwurfsmuster "Dependency Injection" genutzt. Bei diesem Entwurfsmuster werden Klassen von einer externen Quelle bereitgestellt, anstatt direkt in einer Komponente definiert zu werden.
 
@@ -84,7 +91,6 @@ getProject(id: number): Observable<Project> {
 Es wird eine http-Anfrage an den Server durchgeführt und ein Observable des Typs "Project" zurückgegeben. Es handelt sich um eine asynchrone Antwort, die in der weiteren Verwendung in den Komponenten mithilfe der subscribe-Methode weiterverarbeitet werden können. 
 
 
-## Architektur
 ### Routing
 Das Routing in Angular erfolgt in Angular über die app-routing.module.ts. Hier werden die Routen der Anwendung in einem Routes-Array definiert. 
 Hier zum Beispiel die Routen-Definition für das Dashboard:
@@ -110,7 +116,6 @@ Innerhalb der Navigations-Komponente liegt das Router-Outlet. Wenn der Nutzer an
 
 Alle Routen mit Ausnahme von Login und Registrierung sind durch den AuthGuard geschützt, Login und Registrierung verfügen über einen Guard, der verhindert, dass bereits eingeloggt Nutzer auf Login und Registrierung zugreifen können.
 
-- Besonderheiten
 ### Material
 Bei Angular Material handelt es sich um eine Design-Bibliothek, die vom Angular Team herausgegeben wird. Material muss per Angular CLI mit dem Befehl `ng add @angular/material` installiert werden. Die verfügbaren Design-Komponenten sind auf der Webseite von Angular Material zu finden: [https://material.angular.io](https://material.angular.io).
 
@@ -119,4 +124,5 @@ Alle verwendeten Material-Elemente müssen in der app.module.ts-Datei unter "imp
 Neben den Design-Komponenten stellt Material außerdem eine Reihe an vorgefertigten Angular-Komponenten, die sogenannten schematics, bereit. Hiermit wurde die Navigation für TickIt generiert. Dazu wurde folgender Befehl auf der Kommandozeile genutzt: `ng generate @angular/material:material-nav navigation`.
 
 
-
+###  Besonderheiten
+### Architektur
