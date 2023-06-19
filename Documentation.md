@@ -5,13 +5,13 @@ TickIT ist ein Projektmanagement-Tool zur Verwaltung von Projekten mithilfe von 
 
 ### Kernfunktionen
 - kurze Beschreibung der Anwendung, Überblick der Kernfunktionen
-Benutzerverwaltung
+### Benutzerverwaltung
 Mithilfe von Registrierung und Login werden die Nutzer verwaltet. Die eigenen Nutzerdaten können durch den Anwender bearbeitet und das Passwort bei Bedarf geändert werden. Außerdem können die Nutzer zu Projekten und Aufgaben zugeteilt werden. 
 
-Projekte
+### Projekte
 Projekte können durch jeden authentifizierten Anwender angelegt werden. Es wird ein leere Projektseite angelegt. Um ein Projekt sehen zu können, muss ein Anwender zu einem Projekt als Projektmitglied zugeteilt werden. Auf dieser Seite können benutzerdefinierte Spalten angelegt werden. Innerhalb der Spalten können Aufgaben angelegt werden. Zu jeder Aufgabe kann außerdem eine Kategorie zugeteilt werden. Kategorien können für jedes Projekt separat angelegt werden. Spalten und Aufgaben können per Drag-and-Drop angeordnet werden. Innerhalb der Projektseite ist außerdem eine Echtzeit-Aktualisierung implementiert. 
 
-Dashboard
+### Dashboard
 Auf dem Dashboard bekommt ein Anwender einen Überblick über alle Projekte, für die er berechtigt ist. Projektübergreifend wird außerdem eine Liste aller Aufgaben ausgegeben, die einem Nutzer zugeteilt sein.
 
 ### Aufbau der Anwendung (technisch)
@@ -23,9 +23,9 @@ Auf dem Dashboard bekommt ein Anwender einen Überblick über alle Projekte, fü
 # Starten der Anwendung (lokal)
 ## Vorraussetzungen
 - Java Version: 17
-- Angular CLI version
-- node 
-- npm
+- Angular CLI version --> Kommandozeilentool, um wiederkehrende Aufgaben in einem Angular-Projekt durchzuführen, z.B. generieren von Komponenten und Services, Installation über `npm install -g @angular/cli`
+- node.js --> Installation über [https://nodejs.org/] , 
+- npm --> Node Package Manager, Paketmanager um Pakete und Abhängigkeiten innerhalb eines Projektes zu verwalten, wird automatisch mit node.js installiert 
 - mariaDB
 
 ## Server
@@ -61,9 +61,14 @@ Wie auch der Server kann der Client auch über das Menü in IntelliJ gestartet w
 
 ## Web-Oberfläche
 Die Oberfläche von TickIt wurde mit Angular entwickelt. Es handelt sich hierbei um ein von Google herausgegebenes Framework zur Erstellung von Single-Page-Application. Als Programmiersprache wird TypeScript verwendet.
+
 Als Single-Page-Application besteht TickIt aus einer einzigen HTML-Seite. Bei Benutzerinteraktion werden nur die durch die Interaktion angeforderten Komponenten geladen.
+
 - Aufbau beschreiben
-  - Komponenten
+  ###  Komponenten
+Jede Angular-Anwendung setzt sich aus einer Vielzahl verschiedener Komponenten zusammen. Jede Komponente beschreibt einen kleinen Teil der Anwendung. Komponenten können mit dem CLI-Befehl `ng generate component <Komponentenname>` generiert werden und bestehen aus einer HTML-Datei (Template), TypeScript-Klasse und einer CSS-Datei. Außerdem wird eine specs.ts-Datei für jede Komponente erstellt, in der in der Regel keine Änderungen vorgenommen werden.
+Mithilfe eines sogenannten Host-Elementes(<app-Komponentenname) können Komponenten in andere Komponenten eingebunden werden.
+Komponenten müssen in der app.module.ts registriert werden. Angular CLI führt diesen Schritt beim Generieren einer Komponente automatisch durch.
   - services
   - guards
 - Architektur
