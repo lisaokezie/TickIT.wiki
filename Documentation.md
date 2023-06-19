@@ -71,7 +71,17 @@ Mithilfe eines sogenannten Host-Elementes(<app-Komponentenname) können Komponen
 Komponenten müssen in der app.module.ts registriert werden. Angular CLI führt diesen Schritt beim Generieren einer Komponente automatisch durch.
 ### Services
 Mithilfe von Services wird das Entwurfsmuster "Dependency Injection" genutzt. Bei diesem Entwurfsmuster werden Klassen von einer externen Quelle bereitgestellt, anstatt direkt in einer Komponente definiert zu werden.
-  - guards
+
+In den Services werden in der TickIt Anwendung die http-Anfragen an den Server gemacht. Hierfür wird in Angular das HttpClient-Modul benötigt. Dieses wird mithilfe von Dependency Injection zur Verfügung gestellt. des Weiteren muss das HttpClientModule einmalig in der app-module.ts-Datei importiert werden. 
+
+Anschließend können die http-Anfragen an den Server nach dem folgenden Muster gemacht werden:
+`  getProject(id: number): Observable<Project> {
+    return this.http.get<Project>(this.baseURL + '/' + id);
+  }`
+
+Es wird eine http-Anfrage an den Server durchgeführt und ein Observable des Typs "Project" zurückgegeben. Es handelt sich um eine asynchrone Antwort, die in der weiteren Verwendung in den Komponenten mithilfe der subscribe-Methode weiterverarbeitet werden können. 
+
+
 ## Architektur
 ### Routing
 Das Routing in Angular erfolgt in Angular über die app-routing.module.ts. Hier werden die Routen der Anwendung in einem Routes-Array definiert. 
@@ -84,12 +94,23 @@ Hier zum Beispiel die Routen-Definition für das Dashboard:
   }
 ];`
 
+  - guards
 Des Weiteren wird die Direktive <router-outlet> benötigt. In diese Direktive wird die vom Nutzer angeforderte Komponente geladen.
 In TickIt ist das Routing wie folgt implementiert:
+
 In der Route-Komponente liegen zwei Komponenten: Die Navigation und die Login-Komponente. Je nachdem ob der Nutzer eingeloggt ist, wird eine der Beiden Komponenten angezeigt. Das wurde mithilfe der Direktive *ngIf realisiert. Diese prüft auf eine definierte Bedingung und zeigt das HTML-Element, zu dem es zugeordnet wird nur dann, wenn die Bedingung wahr ist.
+
 Innerhalb der Navigations-Komponente liegt das Router-Outlet. Wenn der Nutzer angemeldet ist, werden alle angeforderten Komponenten in Navigation geladen. Auf diesem Weg wird sichergestellt, dass sich die Navigation und die angeforderten Komponenten auf der Oberfläche nicht überlappen.
 
+Über den Kopfteil der Navigation kann der Nutzer seine Nutzerdaten einsehen und sich ausloggen. Über die Navigation an der linken Seite kann ein neues Projekt angelegt und auf das Dashboard navigiert werden.
+
 - Besonderheiten
-- Material
+### Material
+Bei Angular Material handelt es sich um eine Design-Bibliothek, die vom Angular Team herausgegeben wird. Material muss per Angular CLI mit dem Befehl `ng add @angular/material` installiert werden. Die verfügbaren Design-Komponenten sind auf der Webseite von Angular Material zu finden: [https://material.angular.io](https://material.angular.io).
+
+Alle verwendeten Material-Elemente müssen in der app.module.ts-Datei unter "imports" importiert werden.
+
+Neben den Design-Komponenten stellt Material außerdem eine Reihe an vorgefertigten Angular-Komponenten, die sogenannten schematics, bereit. Hiermit wurde die Navigation für TickIt generiert. Dazu wurde folgender Befehl auf der Kommandozeile genutzt: `ng generate @angular/material:material-nav navigation`.
+
 
 
