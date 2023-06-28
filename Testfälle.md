@@ -98,9 +98,21 @@
 
 ## 5. Status (Spalten)
 
-- Der Benutzer fügt dem Projekt eine neue Spalte “Wichtig” hinzu.
+## 5.1 Status hinzufügen
+- Der Benutzer fügt dem Projekt einen neuen Status mit dem Namen “Wichtig” hinzu und wählt ein Icon und eine Farbe aus.
+- Der Benutzer speichert den Status.
+- Der neue Status erscheint auf dem Projektboard.
+
+## 5.2 Status bearbeiten
+- Der Benutzer öffnet den Dialog zum Bearbeiten des Status, indem er auf den Namen in der Kopfleiste der Spalte klickt.
 - Der Benutzer benennt die Spalte in “Unwichtig” um.
-- Der Benutzer löscht die Spalte “Unwichtig”.
+- Der Benutzer sieht die Änderung auf dem Projektboard.
+
+## 5.3 Status löschen
+- Der Benutzer fügt ein neues Ticket in einem Status hinzu.
+- Der Benutzer öffnet den Dialog zum Editieren des Status.
+- Der Benutzer löscht die Spalte.
+- Alle Tickets aus der Spalte werden ebenfalls gelöscht.
 
 ## 6. Echtzeitaktualisierung
 
