@@ -43,13 +43,7 @@ spring:
 
 ### Starten des Servers
 Durch das Starten der Hauptklasse wird die Spring Boot-Anwendung initialisiert, die erforderlichen Abhängigkeiten werden geladen und die Anwendung steht zur Interaktion bereit.
-Die Spring-Boot Anwendung kann direkt über eine Konfiguration in der IDE (IntelliJ) im Menu gestartet werden. 
-
-![Run Configuration](/assets/start_run_configuration.png)
-
-Falls diese nicht automatisch generiert wird kann die Anwendung mit einem Rechtsklick in der TickitApplication Klasse gestartet werden. 
-
-![Main](/assets/start_main.png)
+Die Spring-Boot Anwendung kann direkt über eine Konfiguration in der IDE (IntelliJ) im Menu gestartet werden. Falls diese nicht automatisch generiert wird kann die Anwendung mit einem Rechtsklick in der TickitApplication Klasse gestartet werden. 
 
 ### Web-Oberfläche
 Wie auch der Server kann der Client auch über das Menü in IntelliJ gestartet werden. Alternativ kann über die Kommandozeile der Befehl `ng serve` ausgeführt werden.
@@ -97,47 +91,18 @@ Sensible Daten wie Benutzerpasswörter werden vor der Speicherung in der Datenba
     │   │               │   ├── SecurityConfiguration.java
     │   │               │   └── WebSocketConfiguration.java
     │   │               ├── project
-    │   │               │   ├── NotificationService.java
-    │   │               │   ├── Project.java
-    │   │               │   ├── ProjectNotFoundException.java
-    │   │               │   ├── ProjectResource.java
-    │   │               │   ├── ProjectService.java
-    │   │               │   ├── ProjectUpdateEvent.java
-    │   │               │   └── ProjectWrapper.java
+    │   │               │   ├── ...
     │   │               ├── repository
-    │   │               │   ├── CategoryRepository.java
-    │   │               │   ├── ProjectRepository.java
-    │   │               │   ├── StatusRepository.java
-    │   │               │   ├── TicketRepository.java
-    │   │               │   └── UserRepository.java
+    │   │               │   ├── ...
     │   │               ├── security
     │   │               │   ├── authentication
-    │   │               │   │   ├── AuthenticationResource.java
-    │   │               │   │   ├── AuthenticationService.java
-    │   │               │   │   ├── JwtFilter.java
-    │   │               │   │   ├── JwtService.java
-    │   │               │   │   └── LoginCredentials.java
+    │   │               │   │   ├── ...
     │   │               │   └── user
-    │   │               │       ├── PasswordChangeRequest.java
-    │   │               │       ├── User.java
-    │   │               │       ├── UserNotFoundException.java
-    │   │               │       ├── UserResource.java
-    │   │               │       ├── UserService.java
-    │   │               │       └── UserWrapper.java
+    │   │               │       ├── ...
     │   │               ├── status
-    │   │               │   ├── Status.java
-    │   │               │   ├── StatusNotFoundException.java
-    │   │               │   ├── StatusResource.java
-    │   │               │   ├── StatusService.java
-    │   │               │   └── StatusWrapper.java
+    │   │               │   ├── ...
     │   │               └── ticket
-    │   │                   ├── ProjectTicketWrapper.java
-    │   │                   ├── StatusTicketDto.java
-    │   │                   ├── Ticket.java
-    │   │                   ├── TicketNotFoundException.java
-    │   │                   ├── TicketResource.java
-    │   │                   ├── TicketService.java
-    │   │                   └── TicketWrapper.java
+    │   │                   ├── ...
 ```
 
 
