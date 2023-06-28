@@ -19,13 +19,13 @@
 ### 1.4 Profil
 
 - Der Benutzer navigiert über die Menüleiste zur Profil-Ansicht.
-- In dieser Ansicht werden seine persönlichen Daten angezeigt, die bei der Registrierung angeben wurden.
+- In dieser Ansicht werden seine persönlichen Daten angezeigt, die bei der Registrierung angegeben wurden.
 - Der Benutzer ändert seine persönlichen Daten und speichert die Änderungen.
 
 ### 1.5 Passwort ändern
 
 - Der Benutzer ändert sein Passwort.
-- Der Benutzer meldet sich über den “Abmelden”-Schaltfläche in der Menüleiste aus der Anwendung ab.
+- Der Benutzer meldet sich über die “Abmelden”-Schaltfläche in der Menüleiste von der Anwendung ab.
 - Der Benutzer meldet sich mit seinem neu vergebenen Passwort an.
 
 ## 2. Projekte
@@ -40,7 +40,7 @@
 
 ### 2.2 Projekt bearbeiten
 
-- Der Benutzer bearbeitet das Projekt, in dem er auf den Projektnamen in der Menüleiste klickt.
+- Der Benutzer bearbeitet das Projekt, indem er auf den Projektnamen in der Menüleiste klickt.
 - Der Benutzer ändert den Namen des Projekts zu “Meine wichtigsten Aufgaben” und editiert die Beschreibung des Projekts
 - Der Benutzer speichert das Projekt.
 - Der Benutzer schließt den Dialog.
@@ -63,7 +63,7 @@
 ### 3.1 Kategorie erstellen
 
 - Der Benutzer navigiert auf die Detailansicht des Projekts “Meine wichtigsten Aufgaben”.
-- Der Benutzer öffnet den Dialog zum Editieren des Projekt.
+- Der Benutzer öffnet den Dialog zum Editieren des Projekts.
 - Der Benutzer navigiert auf den Tab “Kategorien”.
 - Der Benutzer legt die Kategorie “Unwichtig” an und vergibt ihr die Farbe Blau.
 - Der Benutzer speichert die Kategorie.
@@ -85,12 +85,12 @@
 
 ### 4.2 Kategorie löschen
 
-- Der Benutzer weist diesem Ticket die die Kategorie “Blocker” zu.
+- Der Benutzer weist diesem Ticket die Kategorie “Blocker” zu.
 - Der Benutzer löscht die Kategorie “Blocker” und öffnet im Anschluss das Ticket “Konzeption erstellen”. Die Kategorie wurde von diesem Ticket entfernt.
 
 ### 4.3 Zuweisung an andere Benutzer
 
-- Der Benutzer öffnet die Detailsansicht des Tickets “Konzeption erstellen”
+- Der Benutzer öffnet die Detailansicht des Tickets “Konzeption erstellen”
 - Der Benutzer weist sich selbst das Ticket zu.
 - Auf dem Dashboard findet er es unter der Übersicht der ihm zugewiesenen Aufgaben.
 - Der Benutzer weist das Ticket einem anderen Benutzer zu.
@@ -114,7 +114,7 @@
 - Der Benutzer löscht die Spalte.
 - Alle Tickets aus der Spalte werden ebenfalls gelöscht.
 
-## 6. Echtzeitaktualisierung
+## 6. Echtzeit-Aktualisierung
 
 - Der Benutzer öffnet ein zweites Browserfenster mit der Anwendung.
 - Der Benutzer verschiebt ein Ticket in die Spalte “Erledigt”.
